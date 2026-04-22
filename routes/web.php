@@ -1,14 +1,26 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Models\Zone;
 use Illuminate\Support\Facades\Route;
 
+
 Route::get('/', function () {
-    return view('landing.pages.index');
+    $zones=Zone::all();
+    return view('landing.pages.index', compact('zones'));
 });
+
 Route::get('/detail', function(){
     return view('landing.pages.detail');
 
+});
+
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', function () {
+        return view('admin.master');
+    })->name('index');
+
+        Route::resource('zones', \App\Http\Controllers\ZoneController::class);
 });
 
 
