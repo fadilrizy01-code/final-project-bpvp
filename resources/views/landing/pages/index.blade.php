@@ -9,7 +9,7 @@
 			<div class="row">
 				<div class="col-lg-10 offset-lg-1 col-sm-12 col-xs-12 text-center">
 					<div class="hero-text">
-						<h2>Best Real state deals</h2>
+						<h2>Asia Heritage</h2>
 						<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi fermentum justo vitae
 							convallis varius. Nulla tristique risus ut justo pulvinar mattis.</p>
 						<div class="home_btn">
@@ -136,14 +136,14 @@
 	<section class="template_property">
 		<div class="container">
 			<div class="section-title text-center wow zoomIn">
-				<h2>Latest listing</h2>
+				<h2>Zones</h2>
 				<div></div>
 			</div>
 			<div class="row">
 				@forelse($zones as $zone)
 				<div class="col-lg-4 col-sm-12 col-xs-12">
 					<div class="single_property">
-						<img src="{{ Storage::url($zone->image) }}" class="img-fluid" alt="" />
+						<img src="{{ asset('/storage/images/' . $zone->image) }}" class="img-fluid" alt="" />
 						<div class="single_property_description text-center">
 							<span><i class="fa fa-object-group"></i> Attraction:</span>
 						</div>
@@ -219,7 +219,7 @@
 	<section class="template_property section-padding">
 		<div class="container">
 			<div class="section-title  text-center wow zoomIn">
-				<h2>Latest for Rent</h2>
+				<h2>Attractions</h2>
 				<div></div>
 			</div>
 			<div class="row">
