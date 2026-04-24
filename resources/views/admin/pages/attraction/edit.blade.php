@@ -22,6 +22,8 @@
         <label for="image" class="form-label">Image</label>
         <input type="file" class="form-control" id="image" name="image">
     </div>
+    <a href="{{ route('admin.attractions.index') }}" class="btn btn-secondary">Back to Attractions</a>
+    
     <button type="submit" class="btn btn-primary">Update Attraction</button>
 </form>
     

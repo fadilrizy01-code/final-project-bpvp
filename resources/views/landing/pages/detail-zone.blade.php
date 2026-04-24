@@ -1,0 +1,131 @@
+@extends('landing.master')
+
+@section('content')
+<!-- START SECTION TOP -->
+<section class="section-top">
+    <div class="container">
+        <div class="col-lg-10 offset-lg-1 col-xs-12 text-center">
+            <div class="section-top-title wow fadeInRight" data-wow-duration="1s" data-wow-delay="0.3s">
+                <h1>{{ $zone->name }}</h1>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- END SECTION TOP -->
+
+<section class="property_single_details section-padding">
+    <div class="container">
+        <div class="row">
+            <!-- MAIN CONTENT -->
+            <div class="col-md-9 col-sm-12">
+
+                <div class="property_single_details_slide mb-4">
+                    <img src="{{ asset('storage/images/'.$zone->image) }}"
+                         class="img-fluid rounded shadow-sm w-100"
+                         alt="{{ $zone->name }}"
+                         style="max-height: 500px; object-fit: cover;">
+                </div>
+
+                <div class="property_single_details_price mb-5">
+                    <h1>{{ $zone->name }}</h1>
+                    <h4 class="text-primary mb-3">Ticket Price: {{ $zone->price_range ?: 'Free' }}</h4>
+                    <div class="description-content">
+                        <p style="font-size: 1.1em; line-height: 1.8; color: #555;">{{ $zone->description }}</p>
+                    </div>
+                </div>
+
+                <!-- REVIEWS LIST -->
+                <div class="property_info mt-5">
+                    <div class="single_property_list">
+                        <h4 class="mb-4">Reviews</h4>
+                         @forelse($zone->reviews as $review)
+                            @if($review->is_approved)
+                                <div class="media mb-4 p-3 shadow-sm rounded bg-light">
+                                <div class="media-body">
+                                    <h6 class="font-weight-bold mb-1">
+                                      {{ $review->reviewer }}
+                                    
+                                        <span class="text-warning ml-2">
+                                            @for($i = 1; $i <= 5; $i++)
+                                                <i class="fa fa-star{{ $i <= $review->rating ? '' : '-o' }}"></i>
+                                            @endfor
+                                        </span>
+                                    </h6>
+                                    <p class="mb-2">{{ $review->description }}</p>
+                                    <small class="text-muted">{{ $review->created_at->diffForHumans() }}</small>
+                                </div>
+                            </div>
+                            @endif
+                        @empty
+                            <div class="alert alert-light border">
+                                No reviews yet. Be the first to review!
+                            </div>
+                        @endforelse
+                       
+                    </div>
+                </div>
+
+                <!-- REVIEW FORM -->
+                <div class="contact_form mt-5">
+                    <h4 class="mb-4">Leave a Review</h4>
+                    @if(session('success'))
+                        <div class="alert alert-success">
+                            {{ session('success') }}
+                        </div>
+                    @endif
+                    <form action="{{ route('landing.zone.review.store') }}" method="POST" class="bg-white p-4 shadow-sm rounded">
+                        @csrf
+                        <input type="hidden" name='reviewable_id_id' value="{{ $zone->id }}">
+                        <input type="hidden" name='reviewable_id_type' value="{{ get_class($zone) }}">
+                        
+                        
+                            
+                       
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Name</label>
+                                    <input type="text" name="reviewer" class="form-control" required placeholder="Your Name">
+                                </div>
+                            </div>
+                        
+
+                        <div class="mb-3">
+                            <label class="form-label">Rating</label>
+                            <select name="rating" class="form-control" required>
+                                <option value="5">5 Stars - Excellent</option>
+                                <option value="4">4 Stars - Very Good</option>
+                                <option value="3">3 Stars - Good</option>
+                                <option value="2">2 Stars - Fair</option>
+                                <option value="1">1 Star - Poor</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Comment</label>
+                            <textarea name="description" class="form-control" rows="4" required placeholder="Share your experience..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Submit Review</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- SIDEBAR -->
+            <div class="col-md-3 col-sm-12">
+                <div class="single_property_form shadow-sm p-3 rounded bg-white">
+                    <h4 class="mb-3">zone Info</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><strong>Name:</strong> {{ $zone->name }}</li>
+                        <li class="mb-2"><strong>Zone:</strong> {{ $zone->zone->name ?? 'N/A' }}</li>
+                        <li class="mb-2"><strong>Opening Hours:</strong> {{ $zone->opening_hours }}</li>
+                        <li class="mb-2"><strong>Price:</strong> {{ $zone->price ?: 'Free' }}</li>
+                    </ul>
+                    <hr>
+                    <a href="{{ url('/#featured') }}" class="btn btn-primary btn-block">Back to zones</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@endsection

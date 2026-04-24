@@ -75,4 +75,9 @@ class AttractionController extends Controller
             $attraction = Attraction::find($id);
             return view('admin.pages.attraction.show', compact('attraction'));
         }
+
+        public function showAttraction(Attraction $attraction)
+        {
+            return view('landing.pages.detail-attraction', compact('attraction'));
+        }
 }

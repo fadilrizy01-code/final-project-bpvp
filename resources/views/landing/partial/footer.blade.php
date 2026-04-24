@@ -30,56 +30,56 @@
 			<div class="row footer-padding">
 				<div class="col-lg-3 col-sm-3 col-xs-12">
 					<div class="single_footer">
-						<h4>Contact Us</h4>
+						<h4>Data Saya</h4>
 						<div class="footer_contact">
 							<ul>
-								<li><i class="fa fa-rocket"></i> <span>3481 Melrose Place, Beverly Hills, CA
-										90210</span></li>
-								<li><i class="fa fa-phone"></i> <span>Call Us - (+1) 517 397 7100</span></li>
-								<li><i class="fa fa-fax"></i> <span>Fax - (+12) 123 1234</span></li>
-								<li><i class="fa fa-envelope"></i> <span>info@example.com</span></li>
+								<li><i class="fa fa-user"></i> <span>Nama: M.FADIL RIZY</span></li>
+								<li><i class="fa fa-phone"></i> <span>HP: =+62 888-8888-888</span></li>
+								<li><i class="fa fa-envelope"></i> <span>Email: WebPariwisata@example.com</spani>
+								<li><i class="fa fa-map-marker"></i> <span>Alamat: Jl.Terubuk,PEKANBARU</span></li>
+								<li><i class="fa fa-heart"></i> <span>Hobi: fotografi, kuliner, traveling</span></li>
 							</ul>
 						</div>
 					</div>
 				</div><!--- END COL -->
 				<div class="col-lg-3 col-sm-3 col-xs-12">
 					<div class="single_footer">
-						<h4>Customer service</h4>
+						<h4>Wisata & Destinasi</h4>
 						<div class="footer_contact">
 							<ul>
-								<li><a href="#">My Account</a></li>
-								<li><a href="#">Order History</a></li>
-								<li><a href="#">FAQ</a></li>
-								<li><a href="#">Specials</a></li>
-								<li><a href="#">Help Center</a></li>
+								<li>Tempat favorit untuk wisata alam</li>
+								<li>Rute mudah dan ramah keluarga</li>
+								<li>Paket wisata kuliner lokal</li>
+								<li>Spot foto instagramable</li>
+								<li>Rekomendasi pengalaman autentik</li>
 							</ul>
 						</div>
 					</div>
 				</div><!--- END COL -->
 				<div class="col-lg-3 col-sm-3 col-xs-12">
 					<div class="single_footer">
-						<h4>Helpful Link</h4>
+						<h4>Pembuat Web</h4>
 						<div class="footer_contact">
 							<ul>
-								<li><a href="#">About us</a></li>
-								<li><a href="#">Customer Service</a></li>
-								<li><a href="#">Company</a></li>
-								<li><a href="#">Investor Relations</a></li>
-								<li><a href="#">Advanced Search</a></li>
+								<li>Nama: M.FADIL RIZY</li>
+								<li>Profesi: Web Developer</li>
+								<li>Keahlian: Laravel, Blade, Bootstrap</li>
+								<li>Proyek: Website wisata personal</li>
+								<li>Tujuan: Portofolio & branding</li>
 							</ul>
 						</div>
 					</div>
 				</div><!--- END COL -->
 				<div class="col-lg-3 col-sm-3 col-xs-12">
 					<div class="single_footer">
-						<h4>Why choose Us</h4>
+						<h4>Link Penting</h4>
 						<div class="footer_contact">
 							<ul>
-								<li><a href="#">Shopping Guide</a></li>
-								<li><a href="#">Blog</a></li>
-								<li><a href="#">Company</a></li>
-								<li><a href="#">Investor Relations</a></li>
-								<li><a href="contact.html">Contact Us</a></li>
+								<li><a href="#">Beranda</a></li>
+								<li><a href="#">Destinasi</a></li>
+								<li><a href="#">Galeri</a></li>
+								<li><a href="#">Review</a></li>
+								<li><a href="#">Kontak</a></li>
 							</ul>
 						</div>
 					</div>
@@ -87,8 +87,7 @@
 			</div><!--- END ROW -->
 			<div class="row text-center">
 				<div class="col-lg-12 col-sm-12 col-xs-12 wow zoomIn">
-					<p class="footer_copyright">Hilux &copy; 2026 All Rights Reserved. Distributed by <a
-							href="https://themewagon.com" target="_blank">ThemeWagon</a></p>.
+					<p class="footer_copyright">Website wisata & portofolio oleh <a href="#">Satria Adi Pratama</a> &copy; 2026.</p>
 				</div><!--- END COL -->
 			</div><!--- END ROW -->
 		</div><!--- END CONTAINER -->

@@ -22,6 +22,7 @@
         <label for="image" class="form-label">Image</label>
         <input type="file" class="form-control" id="image" name="image">
     </div>
+    <a href="{{ route('admin.zones.index') }}" class="btn btn-secondary">Back to Zones</a>
     <button type="submit" class="btn btn-primary">Update Zone</button>
 </form>
     

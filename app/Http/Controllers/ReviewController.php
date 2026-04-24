@@ -9,8 +9,33 @@ class ReviewController extends Controller
 {
     public function index()
     {
-        $reviews = Review::with(['user', 'attraction'])->latest()->get();
+        $reviews = Review::all();
         
         return view('admin.pages.review.index', compact('reviews'));
+    }
+
+    public function store(Request $request)
+    {
+        // dd($request->all());
+        $validated = $request->validate([
+            'reviewer' => 'required|string|max:255',
+            'description' => 'required|string',
+            'rating' => 'required|integer|min:1|max:5',
+            'reviewable_id_id' => 'required|integer',
+            'reviewable_id_type' => 'required|string',
+        ]);
+        // dd($validated,);
+
+        Review::create($validated);
+
+        return redirect()->back()->with('success', 'Review submitted successfully and is pending approval.');
+    }
+
+    public function toggleApproval(Review $review)
+    {
+        $review->is_approved = !$review->is_approved;
+        $review->save();
+
+        return redirect()->back()->with('success', 'Review approval status updated successfully.');
     }
 }

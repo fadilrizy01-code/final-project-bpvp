@@ -12,7 +12,7 @@ class ZoneController extends Controller
      */
     public function index()
     {
-        $zones = Zone::all();
+       $zones = \App\Models\Zone::all();
         return view('admin.pages.zones.index', compact('zones'));
     }
 
@@ -103,5 +103,10 @@ class ZoneController extends Controller
         $zone->delete();
 
         return redirect('/admin/zones')->with('success', 'Zone deleted successfully.');
+    }
+
+    public function showZone(Zone $zone)
+    {
+        return view('landing.pages.detail-zone', compact('zone'));
     }
 }

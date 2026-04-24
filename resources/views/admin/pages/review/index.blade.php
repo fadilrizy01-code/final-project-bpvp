@@ -25,7 +25,13 @@
                 <td>{{ $review->rating }}</td>
                 <td>{{ $review->is_approved ? 'Yes' : 'No' }}</td>
                 <td>
-                    <!-- Actions like Approve/Reject can be added here -->
+                    <form action="{{ route('admin.reviews.toggleApproval', $review) }}" method="POST" class="d-inline">
+                        @csrf
+                        @method('PATCH')
+                        <button type="submit" class="btn btn-sm {{ $review->is_approved ? 'btn-warning' : 'btn-success' }}">
+                            {{ $review->is_approved ? 'Unapprove' : 'Approve' }}
+                        </button>
+                    </form>
                 </td>
             </tr>
             @endforeach
